@@ -1,0 +1,13 @@
+services:
+  portal:
+    build: ./portal-py
+    ports:
+      - "8080:8080"
+    environment:
+      - TRM_ALLOW_ANY_TOKEN=1
+      - TRM_RANGE_DAYS=7
+      - TRM_BUCKET_SECONDS=60
+    volumes:
+      - ./portal-py:/app
+      - ./portal-py/config:/config
+    command: ["uvicorn","app.main:app","--host","0.0.0.0","--port","8080","--reload"]

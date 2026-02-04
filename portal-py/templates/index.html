@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tor Relay Monitor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">Tor Relay Monitor</div>
+    <div class="meta">
+      <span id="summary">—</span>
+      <span id="lastRefresh">—</span>
+    </div>
+    <div class="controls">
+      <label>Top:
+        <select id="topSelect">
+          <option>10</option><option selected>20</option><option>50</option><option>100</option>
+        </select>
+      </label>
+      <label>Vue:
+        <select id="viewSelect">
+          <option value="table" selected>Table</option>
+          <option value="cards">Cards</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Bande passante (stacked par relais)</h2>
+      <div id="chartBw" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Connexions Tor (opened)</h2>
+      <div id="chartConns" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Relais</h2>
+      <div id="relaysContainer"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Go
+bin/
+*.exe
+*.test
+
+# OS / IDE
+.vscode/
+.DS_Store
+
+# on n'est pas fou
+portal-py/config/tokens.yml
